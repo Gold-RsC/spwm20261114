@@ -63,10 +63,10 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOC
 #define LED1_Pin GPIO_PIN_15
 #define LED1_GPIO_Port GPIOC
-#define ADC_UIN_Pin GPIO_PIN_0
-#define ADC_UIN_GPIO_Port GPIOA
-#define ADC_UOUT_Pin GPIO_PIN_1
+#define ADC_UOUT_Pin GPIO_PIN_0
 #define ADC_UOUT_GPIO_Port GPIOA
+#define ADC_IOUT_Pin GPIO_PIN_1
+#define ADC_IOUT_GPIO_Port GPIOA
 #define KEY1_ADD_Pin GPIO_PIN_0
 #define KEY1_ADD_GPIO_Port GPIOB
 #define KEY1_ADD_EXTI_IRQn EXTI0_IRQn

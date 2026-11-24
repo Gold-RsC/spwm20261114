@@ -5,4 +5,5 @@
 ../Core/template/config_adc.c:88:6:HAL_ADC_ConvCpltCallback	9
 ../Core/template/config_adc.c:100:6:HAL_ADC_ConvHalfCpltCallback	9
 ../Core/template/config_adc.c:113:6:CADC_Calibrate_VDDA	1
-../Core/template/config_adc.c:116:9:CADC_Calibrate_mv	1
+../Core/template/config_adc.c:116:9:CADC_Calibrate_ADC	1
+../Core/template/config_adc.c:122:6:CADC_Calibrate_All	2

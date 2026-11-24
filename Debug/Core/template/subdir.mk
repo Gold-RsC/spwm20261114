@@ -14,6 +14,8 @@ C_SRCS += \
 ../Core/template/mppt.c \
 ../Core/template/oled.c \
 ../Core/template/pid.c \
+../Core/template/power_meter.c \
+../Core/template/pr.c \
 ../Core/template/print_adapt.c \
 ../Core/template/protect.c \
 ../Core/template/sin_analyzer.c \
@@ -32,6 +34,8 @@ OBJS += \
 ./Core/template/mppt.o \
 ./Core/template/oled.o \
 ./Core/template/pid.o \
+./Core/template/power_meter.o \
+./Core/template/pr.o \
 ./Core/template/print_adapt.o \
 ./Core/template/protect.o \
 ./Core/template/sin_analyzer.o \
@@ -50,6 +54,8 @@ C_DEPS += \
 ./Core/template/mppt.d \
 ./Core/template/oled.d \
 ./Core/template/pid.d \
+./Core/template/power_meter.d \
+./Core/template/pr.d \
 ./Core/template/print_adapt.d \
 ./Core/template/protect.d \
 ./Core/template/sin_analyzer.d \
@@ -66,7 +72,7 @@ Core/template/%.o Core/template/%.su Core/template/%.cyclo: ../Core/template/%.c
 clean: clean-Core-2f-template
 
 clean-Core-2f-template:
-	-$(RM) ./Core/template/config_adc.cyclo ./Core/template/config_adc.d ./Core/template/config_adc.o ./Core/template/config_adc.su ./Core/template/config_hrtim.cyclo ./Core/template/config_hrtim.d ./Core/template/config_hrtim.o ./Core/template/config_hrtim.su ./Core/template/cv_cc.cyclo ./Core/template/cv_cc.d ./Core/template/cv_cc.o ./Core/template/cv_cc.su ./Core/template/font.cyclo ./Core/template/font.d ./Core/template/font.o ./Core/template/font.su ./Core/template/kalman.cyclo ./Core/template/kalman.d ./Core/template/kalman.o ./Core/template/kalman.su ./Core/template/mbase.cyclo ./Core/template/mbase.d ./Core/template/mbase.o ./Core/template/mbase.su ./Core/template/mppt.cyclo ./Core/template/mppt.d ./Core/template/mppt.o ./Core/template/mppt.su ./Core/template/oled.cyclo ./Core/template/oled.d ./Core/template/oled.o ./Core/template/oled.su ./Core/template/pid.cyclo ./Core/template/pid.d ./Core/template/pid.o ./Core/template/pid.su ./Core/template/print_adapt.cyclo ./Core/template/print_adapt.d ./Core/template/print_adapt.o ./Core/template/print_adapt.su ./Core/template/protect.cyclo ./Core/template/protect.d ./Core/template/protect.o ./Core/template/protect.su ./Core/template/sin_analyzer.cyclo ./Core/template/sin_analyzer.d ./Core/template/sin_analyzer.o ./Core/template/sin_analyzer.su ./Core/template/soft_start.cyclo ./Core/template/soft_start.d ./Core/template/soft_start.o ./Core/template/soft_start.su ./Core/template/spll_1ph_sogi.cyclo ./Core/template/spll_1ph_sogi.d ./Core/template/spll_1ph_sogi.o ./Core/template/spll_1ph_sogi.su ./Core/template/spwm.cyclo ./Core/template/spwm.d ./Core/template/spwm.o ./Core/template/spwm.su ./Core/template/vofa.cyclo ./Core/template/vofa.d ./Core/template/vofa.o ./Core/template/vofa.su
+	-$(RM) ./Core/template/config_adc.cyclo ./Core/template/config_adc.d ./Core/template/config_adc.o ./Core/template/config_adc.su ./Core/template/config_hrtim.cyclo ./Core/template/config_hrtim.d ./Core/template/config_hrtim.o ./Core/template/config_hrtim.su ./Core/template/cv_cc.cyclo ./Core/template/cv_cc.d ./Core/template/cv_cc.o ./Core/template/cv_cc.su ./Core/template/font.cyclo ./Core/template/font.d ./Core/template/font.o ./Core/template/font.su ./Core/template/kalman.cyclo ./Core/template/kalman.d ./Core/template/kalman.o ./Core/template/kalman.su ./Core/template/mbase.cyclo ./Core/template/mbase.d ./Core/template/mbase.o ./Core/template/mbase.su ./Core/template/mppt.cyclo ./Core/template/mppt.d ./Core/template/mppt.o ./Core/template/mppt.su ./Core/template/oled.cyclo ./Core/template/oled.d ./Core/template/oled.o ./Core/template/oled.su ./Core/template/pid.cyclo ./Core/template/pid.d ./Core/template/pid.o ./Core/template/pid.su ./Core/template/power_meter.cyclo ./Core/template/power_meter.d ./Core/template/power_meter.o ./Core/template/power_meter.su ./Core/template/pr.cyclo ./Core/template/pr.d ./Core/template/pr.o ./Core/template/pr.su ./Core/template/print_adapt.cyclo ./Core/template/print_adapt.d ./Core/template/print_adapt.o ./Core/template/print_adapt.su ./Core/template/protect.cyclo ./Core/template/protect.d ./Core/template/protect.o ./Core/template/protect.su ./Core/template/sin_analyzer.cyclo ./Core/template/sin_analyzer.d ./Core/template/sin_analyzer.o ./Core/template/sin_analyzer.su ./Core/template/soft_start.cyclo ./Core/template/soft_start.d ./Core/template/soft_start.o ./Core/template/soft_start.su ./Core/template/spll_1ph_sogi.cyclo ./Core/template/spll_1ph_sogi.d ./Core/template/spll_1ph_sogi.o ./Core/template/spll_1ph_sogi.su ./Core/template/spwm.cyclo ./Core/template/spwm.d ./Core/template/spwm.o ./Core/template/spwm.su ./Core/template/vofa.cyclo ./Core/template/vofa.d ./Core/template/vofa.o ./Core/template/vofa.su
 
 .PHONY: clean-Core-2f-template
 

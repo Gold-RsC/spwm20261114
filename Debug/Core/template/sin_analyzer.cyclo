@@ -1,2 +1,3 @@
-../Core/template/sin_analyzer.c:3:6:Sin_Analyzer_Init	1
-../Core/template/sin_analyzer.c:11:6:Sin_Analyzer_Update	8
+../Core/template/sin_analyzer.c:19:6:Sin_Analyzer_Init	3
+../Core/template/sin_analyzer.c:35:6:Sin_Analyzer_Reset	1
+../Core/template/sin_analyzer.c:44:6:Sin_Analyzer_Update	14

@@ -69,7 +69,7 @@ typedef struct {
     float current;
     float power;
 } Power_t;
-Power_t in, out;
+Power_t out;
 
 Kalman_Filter_t kalman[5];
 
@@ -96,33 +96,28 @@ void set_pwm(float pwm) {
 
 void ADC_IT_cbks(void) {
     // 校准电压和电流，得到引脚上的电压值(mv)
-    CADC_Calibrate_VDDA();
-    in.voltage  = CADC_Calibrate_mv(adc_dma_buffer[2]);
-    float b     = CADC_Calibrate_mv(adc_dma_buffer[1]);
-    in.current  = CADC_Calibrate_mv(adc_dma_buffer[3]);
-    out.current = CADC_Calibrate_mv(adc_dma_buffer[4]);
-
+    CADC_Calibrate_All();
 
     // 拟合
-    in.voltage  = in.voltage * 1.0f + 0.0f;
-    out.voltage = b * 0.050911f - 63.3028f;
-    in.current  = (in.current - 1650) * 1.0f + 0.0f;
-    out.current = (out.current - 1650) * 1.0f + 0.0f;
-
-    // 计算功率
-    in.power  = in.voltage * in.current;
-    out.power = out.voltage * out.current;
+    out.voltage = adc_calibrated_mv[1] * 0.050911f - 63.3028f;
+    out.current = adc_calibrated_mv[2] * 0.009803f - 12.2653f;
 
     Sin_Analyzer_Update(&vout_sin_analyzer, out.voltage);
+
     if (vout_sin_analyzer.out.data_ready) {
-        if (vout_sin_analyzer.out.locked) {
-            SPWM_Set_Amplitude(&spwm, PI_Update(&vout_pi_controller, vout_sin_analyzer.out.rms, 24.0f));
-        }
-        vout_sin_analyzer.out.data_ready = false;
+        // if (vout_sin_analyzer.out.locked) {
+        //     //  PI控制
+        //     SPWM_Set_Amplitude(&spwm, PI_Update(&vout_pi_controller, vout_sin_analyzer.out.rms, 24.0f));
+        // }
+        // vout_sin_analyzer.out.data_ready = false;
+        //  PR控制
+        SPWM_Set_Amplitude(
+            &spwm,
+            PR_Update(&vout_pr_controller, out.voltage, 24.0f * 1.41421356f * sinf(vout_sin_analyzer.out.theta)));
     }
-    // PR_Update(&vout_pr_controller, out.voltage, 24.0f * 1.41421356f * sinf(vout_sin_analyzer.out.theta));
-    float pwm = SPWM_Update(&spwm);
-    set_pwm(pwm);
+
+
+    set_pwm(SPWM_Update(&spwm));
     static int i = 0;
     ++i;
     if (i < HALF_FREQ) {
@@ -242,8 +237,15 @@ int main(void) {
         /* USER CODE END WHILE */
 
         /* USER CODE BEGIN 3 */
-        Float_t a[] = {out.voltage, vout_sin_analyzer.out.rms, sinf(vout_sin_analyzer.out.theta)};
-        Vofa_JustFloat((Float_t*)&a, sizeof(a) / sizeof(a[0]));
+        Float_t a[] = {
+            out.voltage,
+            vout_pr_controller.out,
+            // out.current,
+            // vout_sin_analyzer.out.freq,
+            // sinf(vout_sin_analyzer.out.theta),
+            //    vout_sin_analyzer.out.dc_offset
+        };
+        Vofa_JustFloat(a, sizeof(a) / sizeof(a[0]));
 
         // OLED_Print_16x8_px(0, 0, "Ui_min: %f", Ui_min);
         // OLED_Print_16x8_px(0, 16, "Ui_max: %f", Ui_max);

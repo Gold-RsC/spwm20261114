@@ -20,6 +20,8 @@
 "./Core/template/mppt.o"
 "./Core/template/oled.o"
 "./Core/template/pid.o"
+"./Core/template/power_meter.o"
+"./Core/template/pr.o"
 "./Core/template/print_adapt.o"
 "./Core/template/protect.o"
 "./Core/template/sin_analyzer.o"

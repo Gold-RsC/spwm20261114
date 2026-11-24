@@ -1,0 +1,3 @@
+../Core/template/power_meter.c:16:6:Power_Meter_Init	3
+../Core/template/power_meter.c:32:6:Power_Meter_Reset	1
+../Core/template/power_meter.c:40:6:Power_Meter_Update	14

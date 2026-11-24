@@ -1,0 +1,4 @@
+../Core/template/pr.c:3:6:PR_Init	64	static
+../Core/template/pr.c:38:6:PR_Reset	16	static
+../Core/template/pr.c:48:9:PR_Update	32	static
+../Core/template/pr.c:66:6:PR_Set_Output	16	static

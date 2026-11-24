@@ -1,6 +1,6 @@
 /**
- * @brief Ê¹ï¿½ï¿½CubeMXï¿½ï¿½ï¿½ï¿½STM32G474ï¿½ï¿½ADCï¿½ï¿½ï¿½ï¿½ï¿½Ú¶ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ÅºÅµÄ²ï¿½ï¿½ï¿½
- * @note CubeMX ï¿½ï¿½ï¿½ï¿½
+ * @brief Ê¹ÓÃCubeMXÅäÖÃSTM32G474µÄADC£¬ÓÃÓÚ¶¨Ê±´¥·¢¶ÔÄ£ÄâÐÅºÅµÄ²ÉÑù
+ * @note CubeMX ÅäÖÃ
  * 1. Pinout & Configuration -> ADC1 -> Mode
  *   - IN1: IN1 Single-ended
  *   - IN2: IN2 Single-ended
@@ -8,7 +8,7 @@
  *   - Vrefint Channel [*]
  * 2. Pinout & Configuration -> ADC1 -> Configuration -> Parameter Settings
  *   - ADC_Settings
- *     - Continuous Conversion Mode: disabled
+ *     - DMA Continuous Requests: enabled
  *   - ADC_Regular_ConversionMode
  *     - Number of Conversion: n
  *     - Rank 1
@@ -29,7 +29,7 @@
  *   - DMA Request Settings
  *     - Mode: Circular
  *     - Data Width: Half Word,Half Word(16-bit)
- * 4. HRTIM1 -> Configuration -> Timer Master(ï¿½ï¿½ï¿½ß±ï¿½ï¿½)
+ * 4. HRTIM1 -> Configuration -> Timer Master(»òÕß±ðµÄ)
  *   - Compare Unit 3:
  *     - Compare Unit 3 Configuration: Enable
  *     - Compare Value: 2000
@@ -39,7 +39,7 @@
  *     - Update Trigger Source: Master Timer
  *     - Trigger Sources Selection: 1
  *       - 1st Trigger Source: master compare 3
- * 6.NVIC ×¢ï¿½â¼¸ï¿½ï¿½DMAï¿½ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½ï¿½È¼ï¿½ï¿½ï¿½Ò»ï¿½Â£ï¿½ï¿½ï¿½ï¿½ï¿½á¾ºÌ¬
+ * 6.NVIC ×¢Òâ¼¸¸öDMAµÄÇÀÕ¼ÓÅÏÈ¼¶ÐèÒ»ÖÂ£¬·ñÔò»á¾ºÌ¬
  */
 #ifndef __CONFIG_ADC_H__
 #define __CONFIG_ADC_H__
@@ -52,9 +52,9 @@
 /********************* USER CONFIG BEGIN *************************/
 
 /**
- * @brief ADCÍ¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * @brief ADCÍ¨µÀÊýÁ¿
  *
- * @note ï¿½ï¿½Ñ¹ï¿½Î¿ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ADC1ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½
+ * @note µçÑ¹²Î¿¼Í¨µÀ°üº¬ÔÚADC1µÄÍ¨µÀÖÐ
  */
 #define ADC1_CHANNEL_NUM 3
 #define ADC2_CHANNEL_NUM 0
@@ -63,7 +63,7 @@
 #define ADC5_CHANNEL_NUM 0
 
 /**
- * @brief ADC DMAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * @brief ADC DMA»º³åÇøÀàÐÍ
  * @arg uint8_t -> byte
  * @arg uint16_t -> half word
  * @arg uint32_t -> word
@@ -71,14 +71,14 @@
 typedef uint16_t ADC_DMA_Buffer_t;
 
 /**
- * @brief ï¿½ï¿½Ñ¹ï¿½Î¿ï¿½Í¨ï¿½ï¿½ï¿½ï¿½DMAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½
+ * @brief µçÑ¹²Î¿¼Í¨µÀÔÚDMA»º³åÇøµÄÎ»ÖÃ
  */
 #define VREFINT_RAW_POS 0
 
 /********************* USER CONFIG END ***************************/
 
 /**
- * @brief ADC DMAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * @brief ADC DMA»º³åÇø
  */
 
 #define ADC_DMA1_BUFFER_OFFSET (0)
@@ -93,7 +93,7 @@ extern ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
 
 
 /**
- * @brief ADCï¿½ï¿½ï¿½
+ * @brief ADC¾ä±ú
  */
 #define ADC1_HANDLER (&hadc1)
 #define ADC2_HANDLER (&hadc2)
@@ -103,14 +103,14 @@ extern ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
 
 
 /**
- * @brief ï¿½ï¿½ï¿½ï¿½ADCÐ£×¼
+ * @brief Æô¶¯ADCÐ£×¼
  */
 void CADC_Calibration_Start(void);
 
 
 /**
- * @note ï¿½ï¿½Ñ¹ï¿½Î¿ï¿½Í¨ï¿½ï¿½Ð£×¼ï¿½ï¿½Ö·: VREFINT_CAL_ADDR (const uint16_t*)
- * @note ï¿½ï¿½Ñ¹ï¿½Î¿ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ñ¹Öµï¿½ï¿½VREFINT_CAL_VREF
+ * @note µçÑ¹²Î¿¼Í¨µÀÐ£×¼µØÖ·: VREFINT_CAL_ADDR (const uint16_t*)
+ * @note µçÑ¹²Î¿¼Í¨µÀµçÑ¹Öµ£ºVREFINT_CAL_VREF
  */
 #define VREFINT_CAL (*VREFINT_CAL_ADDR)
 extern Float_t VDDA_mv;
@@ -118,21 +118,29 @@ void CADC_Calibrate_VDDA(void);
 
 
 /**
- * @brief ï¿½ï¿½ï¿½ï¿½Ð£×¼ï¿½ï¿½ï¿½Ý¸ï¿½ï¿½ï¿½ADCÐ£×¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Èµï¿½ï¿½ï¿½CADC_Calibrate_VDDA()
- * @param raw Ô­Ê¼ï¿½ï¿½ï¿½ï¿½
- * @return Ð£×¼ï¿½ï¿½ï¿½ADCï¿½ï¿½ï¿½ï¿½ï¿½ÏµÄµï¿½Ñ¹Öµ(mV)
+ * @brief ÀûÓÃÐ£×¼Êý¾Ý¸üÐÂADCÐ£×¼£¬±ØÐëÏÈµ÷ÓÃCADC_Calibrate_VDDA()
+ * @param raw Ô­Ê¼Êý¾Ý
+ * @return Ð£×¼ºóµÄADCÒý½ÅÉÏµÄµçÑ¹Öµ(mV)
  */
-Float_t CADC_Calibrate_mv(ADC_DMA_Buffer_t raw);
+Float_t CADC_Calibrate_ADC(ADC_DMA_Buffer_t raw);
+
+extern Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
+/**
+ * @brief Ð£×¼ËùÓÐÍ¨µÀ
+ * @note Ð£×¼Êý¾Ý´æ´¢ÔÚadc_calibrated_mvÖÐ
+ * @note Ð£×¼Êý¾Ýµ¥Î»£ºmV
+ */
+void CADC_Calibrate_All(void);
 
 
 /**
- * @brief ï¿½ï¿½ï¿½ï¿½/Í£Ö¹ADC DMAï¿½ï¿½ï¿½ï¿½
+ * @brief Æô¶¯/Í£Ö¹ADC DMA°áÔË
  */
 void CADC_Start_DMA(void);
 void CADC_Stop_DMA(void);
 
 /**
- * @brief ADCï¿½Ð¶Ï»Øµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * @brief ADCÖÐ¶Ï»Øµ÷º¯ÊýÀàÐÍ
  */
 typedef void (*ADC_IT_cbk)(void);
 
@@ -142,8 +150,8 @@ typedef struct {
 } ADC_IT_Callbacks_t;
 
 /**
- * @brief ×¢ï¿½ï¿½ADCï¿½Øµï¿½
- * @param adc_it_callbacks ADCï¿½Øµï¿½ï¿½á¹¹ï¿½ï¿½Ö¸ï¿½ï¿½
+ * @brief ×¢²áADC»Øµ÷
+ * @param adc_it_callbacks ADC»Øµ÷½á¹¹ÌåÖ¸Õë
  */
 void ADC_IT_Callbacks_Register(ADC_IT_Callbacks_t* adc_it_callbacks);
 
