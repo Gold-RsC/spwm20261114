@@ -1,0 +1,4 @@
+../Core/template/qpr.c:3:6:QPR_Init	64	static
+../Core/template/qpr.c:38:6:QPR_Reset	16	static
+../Core/template/qpr.c:48:9:QPR_Update	32	static
+../Core/template/qpr.c:66:6:QPR_Set_Output	16	static

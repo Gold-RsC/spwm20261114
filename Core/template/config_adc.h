@@ -89,7 +89,7 @@ typedef uint16_t ADC_DMA_Buffer_t;
 
 #define ADC_DMA_BUFFER_SIZE (ADC_DMA5_BUFFER_OFFSET + ADC5_CHANNEL_NUM)
 
-extern ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
+extern volatile ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
 
 
 /**
@@ -113,7 +113,7 @@ void CADC_Calibration_Start(void);
  * @note 电压参考通道电压值：VREFINT_CAL_VREF
  */
 #define VREFINT_CAL (*VREFINT_CAL_ADDR)
-extern Float_t VDDA_mv;
+extern volatile Float_t VDDA_mv;
 void CADC_Calibrate_VDDA(void);
 
 
@@ -124,7 +124,7 @@ void CADC_Calibrate_VDDA(void);
  */
 Float_t CADC_Calibrate_ADC(ADC_DMA_Buffer_t raw);
 
-extern Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
+extern volatile Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
 /**
  * @brief 校准所有通道
  * @note 校准数据存储在adc_calibrated_mv中

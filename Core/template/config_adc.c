@@ -1,6 +1,6 @@
 #include "config_adc.h"
 
-ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
+volatile ADC_DMA_Buffer_t adc_dma_buffer[ADC_DMA_BUFFER_SIZE];
 
 void CADC_Calibration_Start(void) {
 #if ADC1_CHANNEL_NUM > 0
@@ -56,6 +56,24 @@ void CADC_Stop_DMA(void) {
 #endif
 }
 
+volatile Float_t VDDA_mv;
+void CADC_Calibrate_VDDA(void) {
+    VDDA_mv = (Float_t)VREFINT_CAL_VREF * (Float_t)VREFINT_CAL / (Float_t)adc_dma_buffer[VREFINT_RAW_POS];
+}
+Float_t CADC_Calibrate_ADC(ADC_DMA_Buffer_t raw) {
+    return (Float_t)raw * VDDA_mv / 4095.0f;
+}
+
+volatile Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
+
+void CADC_Calibrate_All(void) {
+    CADC_Calibrate_VDDA();
+    adc_calibrated_mv[0] = VDDA_mv;
+    for (uint8_t i = 1; i < ADC_DMA_BUFFER_SIZE; i++) {
+        adc_calibrated_mv[i] = CADC_Calibrate_ADC(adc_dma_buffer[i]);
+    }
+}
+
 
 static ADC_IT_Callbacks_t adc_it_callbacks;
 
@@ -93,6 +111,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc) {
         }
         if (adc_conv_callback_trigger == __ALL_ADC_CALLBACK_TRIGGER_MASK) {
             adc_conv_callback_trigger = 0;
+            CADC_Calibrate_All();
             adc_it_callbacks.conv_cplt_cbk();
         }
     }
@@ -105,24 +124,8 @@ void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef* hadc) {
         }
         if (adc_conv_half_callback_trigger == __ALL_ADC_CALLBACK_TRIGGER_MASK) {
             adc_conv_half_callback_trigger = 0;
+            CADC_Calibrate_All();
             adc_it_callbacks.conv_half_cplt_cbk();
         }
-    }
-}
-Float_t VDDA_mv;
-void CADC_Calibrate_VDDA(void) {
-    VDDA_mv = (Float_t)VREFINT_CAL_VREF * (Float_t)VREFINT_CAL / (Float_t)adc_dma_buffer[VREFINT_RAW_POS];
-}
-Float_t CADC_Calibrate_ADC(ADC_DMA_Buffer_t raw) {
-    return (Float_t)raw * VDDA_mv / 4095.0f;
-}
-
-Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
-
-void CADC_Calibrate_All(void) {
-    CADC_Calibrate_VDDA();
-    adc_calibrated_mv[0] = VDDA_mv;
-    for (uint8_t i = 1; i < ADC_DMA_BUFFER_SIZE; i++) {
-        adc_calibrated_mv[i] = CADC_Calibrate_ADC(adc_dma_buffer[i]);
     }
 }

@@ -13,7 +13,7 @@
  * @details 纯调制：duty = 0.5 + 0.5 * amplitude * sin(theta)。
  *          模块内不含测量与控制器，闭环由调用方组合：
  *
- *          - 电压闭环：Sin_Analyzer 测基波有效值 -> PI / PR 控制器
+ *          - 电压闭环：Sin_Analyzer 测基波有效值 -> PI / QPR 控制器
  *            -> SPWM_Set_Amplitude -> SPWM_Update
  *          - 并网/并联：SPLL 锁相 -> SPWM_Set_Phase（可配合
  *            SPWM_Set_Frequency）-> SPWM_Update
@@ -62,7 +62,7 @@ void SPWM_Reset(SPWM_t* controller);
  * @param controller SPWM 结构体指针
  * @param amplitude 调制比，内部限幅到 [0, 1]
  *
- * @note 电压环的接入点：PI 或 PR 控制器的输出（以调制比为量纲）直接传入。
+ * @note 电压环的接入点：PI 或 QPR 控制器的输出（以调制比为量纲）直接传入。
  */
 void SPWM_Set_Amplitude(SPWM_t* controller, Float_t amplitude);
 

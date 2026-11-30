@@ -1,5 +1,5 @@
-#ifndef __PR_H__
-#define __PR_H__
+#ifndef __QPR_H__
+#define __QPR_H__
 
 #include "mbase.h"
 
@@ -11,7 +11,7 @@
  *          谐振角频率 w0 = 2*pi*f0，wc 决定谐振峰的宽度。
  *          在 w0 处谐振项增益恰为 kr，因此该点总增益为 kp + kr。
  *
- *          与 PI 的区别：PI 对交流量存在稳态幅值误差与相位误差，而 PR 在
+ *          与 PI 的区别：PI 对交流量存在稳态幅值误差与相位误差，而 QPR 在
  *          谐振频率处有无穷大增益（准谐振为有限大），可以实现交流量的
  *          零稳态误差跟踪。逆变器、并网、AC-AC 变换的电流环应优先用它。
  *
@@ -27,7 +27,7 @@
  *              y[n] = kp*e[n] + r[n]
  *
  * @note 直流增益为 kp，谐振项在直流处为 0 —— 即不放大直流偏置，这是
- *       PR 优于 PI 用在交流环的另一个原因。
+ *       QPR 优于 PI 用在交流环的另一个原因。
  *       需保证 f0 < sample_freq / 2。
  */
 typedef struct {
@@ -59,7 +59,7 @@ typedef struct {
 
     Float_t out;
 
-} PR_t;
+} QPR_t;
 
 /**
  * @brief 初始化准比例谐振控制器
@@ -78,7 +78,7 @@ typedef struct {
  *       任一改变都需重新初始化。kp 增大提高整体响应，kr 增大提高谐振点
  *       跟踪精度；带宽过窄时谐振频率稍有偏移就会失效。
  */
-void PR_Init(PR_t* controller,
+void QPR_Init(QPR_t* controller,
              Float_t kp,
              Float_t kr,
              Float_t resonant_freq,
@@ -96,7 +96,7 @@ void PR_Init(PR_t* controller,
  *
  * @note 清空误差与谐振输出的历史，系数保留。
  */
-void PR_Reset(PR_t* controller, Float_t init_value);
+void QPR_Reset(QPR_t* controller, Float_t init_value);
 
 /**
  * @brief 更新准比例谐振控制器状态
@@ -109,7 +109,7 @@ void PR_Reset(PR_t* controller, Float_t init_value);
  * @note 需以 sample_freq 指定的周期调用。误差在内部按 target - now 计算，
  *       与 PI_Update 一致。
  */
-Float_t PR_Update(PR_t* controller, Float_t now, Float_t target);
+Float_t QPR_Update(QPR_t* controller, Float_t now, Float_t target);
 
 /**
  * @brief 直接设置输出
@@ -118,9 +118,9 @@ Float_t PR_Update(PR_t* controller, Float_t now, Float_t target);
  * @param output 目标输出值
  *
  * @note 仅修改当前 out（限幅到 out_min/out_max），不清谐振历史；下一次
- *       PR_Update 会按误差重新计算。PR 的输出不是积分状态，无法像
+ *       QPR_Update 会按误差重新计算。QPR 的输出不是积分状态，无法像
  *       PI_Set_Output 那样实现严格的无扰切换。
  */
-void PR_Set_Output(PR_t* controller, Float_t output);
+void QPR_Set_Output(QPR_t* controller, Float_t output);
 
 #endif
