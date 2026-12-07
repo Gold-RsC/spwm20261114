@@ -10,7 +10,7 @@
  * 3. Configuration -> Master Timer
  *   - Time Base Setting
  *     - Prescaler Ratio: HRTIM Clock (即1x倍率)
- *     - Period: 10000 (此时周期为10000，频率为10000Hz)
+ *     - Period: 5000 (此时周期为5000，频率为20kHz)
  *   - Timer Unit
  *     - Preload Enable: enabled
  *     - Repetition Update: enabled
@@ -20,7 +20,7 @@
  * 4. Configuration -> Timer A
  *   - Time Base Setting
  *     - Prescaler Ratio: HRTIM Clock (即1x倍率)
- *     - Period: 10000 (此时周期为10000，频率为10000Hz)
+ *     - Period: 5000 (此时周期为5000，频率为20kHz)
  *   - Timer Unit
  *     - Preload Enable: enabled
  *     - Repetition Update: enabled

@@ -37,6 +37,7 @@
 #include "sin_analyzer.h"
 #include "qpr.h"
 #include "sin_lut.h"
+#include "vofa.h"
 
 // #include "oled.h"
 /* USER CODE END Includes */
@@ -102,8 +103,8 @@ void set_pwm(float pwm) {
 void ADC_IT_cbks(void) {
 
     // 拟合
-    out.voltage = adc_calibrated_mv[1] * 0.050911f - 63.3028f;
-    out.current = adc_calibrated_mv[2] * 0.009803f - 12.2653f;
+    out.voltage = adc_calibrated_mv[0] * 0.050911f - 63.3028f;
+    out.current = adc_calibrated_mv[1] * 0.009803f - 12.2653f;
 
     // Sin_Analyzer_Update(&vout_sin_analyzer, out.voltage);
     // Sin_Analyzer_Update(&iout_sin_analyzer, out.current);
@@ -210,11 +211,10 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
 
-    ADC_IT_Callbacks_t cbks = {.conv_cplt_cbk = ADC_IT_cbks, .conv_half_cplt_cbk = NULL};
+    ADC_IT_Callbacks_t cbks = {.regular_conv_cplt_cbk = ADC_IT_cbks, .injected_conv_cplt_cbk = NULL};
     ADC_IT_Callbacks_Register(&cbks);
 
-    CADC_Calibration_Start();
-    CADC_Start_DMA();
+    CADC_Start();
 
     CHRTIM_Timer_Start(HRTIM_TIMERID_MASTER | HRTIM_TIMERID_TIMER_A | HRTIM_TIMERID_TIMER_B);
     CHRTIM_Output_Start(HRTIM_OUTPUT_TA1 | HRTIM_OUTPUT_TA2 | HRTIM_OUTPUT_TB1 | HRTIM_OUTPUT_TB2);
@@ -251,10 +251,9 @@ int main(void)
         Float_t a[] = {
             adc_dma_buffer[0],
             adc_dma_buffer[1],
-            adc_dma_buffer[2],
+            VDDA_mv,
             adc_calibrated_mv[0],
             adc_calibrated_mv[1],
-            adc_calibrated_mv[2],
             // out.current,
             // vout_sin_analyzer.out.freq,
             // sinf(vout_sin_analyzer.out.theta),
