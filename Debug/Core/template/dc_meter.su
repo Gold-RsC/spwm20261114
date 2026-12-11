@@ -1,0 +1,3 @@
+../Core/template/dc_meter.c:3:6:Dc_Meter_Init	16	static
+../Core/template/dc_meter.c:9:6:Dc_Meter_Reset	16	static
+../Core/template/dc_meter.c:20:9:Dc_Meter_Update	16	static

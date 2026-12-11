@@ -1,9 +1,8 @@
-../Core/template/config_adc.c:5:6:CADC_Calibration_Start	1
-../Core/template/config_adc.c:23:6:CADC_Start_DMA	1
-../Core/template/config_adc.c:41:6:CADC_Stop_DMA	1
-../Core/template/config_adc.c:60:6:CADC_Calibrate_VDDA	1
-../Core/template/config_adc.c:63:9:CADC_Calibrate_ADC	1
-../Core/template/config_adc.c:69:6:CADC_Calibrate_All	2
+../Core/template/config_adc.c:7:6:CADC_Start	1
+../Core/template/config_adc.c:33:6:CADC_Stop	1
+../Core/template/config_adc.c:59:6:CADC_Calibrate_VDDA	2
+../Core/template/config_adc.c:66:9:CADC_Calibrate_ADC	1
+../Core/template/config_adc.c:69:6:CADC_Calibrate_All	3
 ../Core/template/config_adc.c:101:6:ADC_IT_Callbacks_Register	2
 ../Core/template/config_adc.c:106:6:HAL_ADC_ConvCpltCallback	9
-../Core/template/config_adc.c:119:6:HAL_ADC_ConvHalfCpltCallback	9
+../Core/template/config_adc.c:120:6:HAL_ADCEx_InjectedConvCpltCallback	3

@@ -53,7 +53,7 @@ void CADC_Stop(void) {
 
 #define VREFINT_CAL (*VREFINT_CAL_ADDR)
 
-volatile Float_t VDDA_mv;
+volatile Float_t VDDA_mv = 3300.0f;
 volatile Float_t adc_calibrated_mv[ADC_DMA_BUFFER_SIZE];
 
 void CADC_Calibrate_VDDA(void) {

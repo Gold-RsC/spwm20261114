@@ -1,0 +1,8 @@
+../Core/template/slave_control.c:20:16:clamp_mod	16	static
+../Core/template/slave_control.c:24:13:slave_output_off	16	static
+../Core/template/slave_control.c:28:6:Slave_Control_Init	24	static
+../Core/template/slave_control.c:55:6:Slave_Control_SetK	16	static
+../Core/template/slave_control.c:61:6:Slave_Control_Reset	16	static
+../Core/template/slave_control.c:77:6:Slave_Control_Start	16	static
+../Core/template/slave_control.c:85:6:Slave_Control_Stop	16	static
+../Core/template/slave_control.c:92:9:Slave_Control_Update	64	static

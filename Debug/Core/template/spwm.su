@@ -1,6 +1,6 @@
-../Core/template/spwm.c:7:6:SPWM_Init	24	static
-../Core/template/spwm.c:20:6:SPWM_Reset	16	static
-../Core/template/spwm.c:26:6:SPWM_Set_Amplitude	16	static
-../Core/template/spwm.c:30:6:SPWM_Set_Frequency	16	static
-../Core/template/spwm.c:35:6:SPWM_Set_Phase	16	static
-../Core/template/spwm.c:43:9:SPWM_Update	32	static
+../Core/template/spwm.c:8:6:SPWM_Init	24	static
+../Core/template/spwm.c:21:6:SPWM_Reset	16	static
+../Core/template/spwm.c:27:6:SPWM_Set_Amplitude	16	static
+../Core/template/spwm.c:31:6:SPWM_Set_Frequency	16	static
+../Core/template/spwm.c:36:6:SPWM_Set_Phase	16	static
+../Core/template/spwm.c:44:9:SPWM_Update	32	static

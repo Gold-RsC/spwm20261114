@@ -55,7 +55,8 @@
  *     - Trigger Sources Selection: 1
  *       - 1st Trigger Source: master compare 4
  *     - Postscaler: 2000 (可选，降低 VREFINT 刷新率)
- * 6.NVIC 注意几个DMA的抢占优先级需一致，否则会竞态
+ * 6. NVIC 注意几个DMA的抢占优先级需一致，否则会竞态
+ *    开DMA、注入组的中断
  */
 #ifndef __CONFIG_ADC_H__
 #define __CONFIG_ADC_H__
@@ -72,7 +73,7 @@
  *
  * @note 只统计规则组模拟通道，VREFINT 在注入组，不计入 ADC1_CHANNEL_NUM
  */
-#define ADC1_CHANNEL_NUM 2
+#define ADC1_CHANNEL_NUM 3
 #define ADC2_CHANNEL_NUM 0
 #define ADC3_CHANNEL_NUM 0
 #define ADC4_CHANNEL_NUM 0
@@ -82,7 +83,7 @@
  * @brief 电压参考通道使用注入组
  */
 #define ADC_USE_INJECTED_VREFINT 1
-#define ADC_VREFINT_HANDLER     ADC1_HANDLER
+#define ADC_VREFINT_HANDLER      ADC1_HANDLER
 
 /**
  * @brief ADC DMA缓冲区类型

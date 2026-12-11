@@ -1,4 +1,5 @@
 #include "spll_1ph_sogi.h"
+#include "sin_lut.h"
 
 void SPLL_1Ph_Sogi_Init(SPLL_1ph_Sogi_t* analyzer,
                         Float_t grid_freq,
@@ -189,6 +190,6 @@ void SPLL_1Ph_Sogi_Update(SPLL_1ph_Sogi_t* analyzer, Float_t ac_voltage)
     }
 
     // 计算相位角的正弦和余弦值，供下一次 Park 变换使用
-    analyzer->out.sine   = sinf(analyzer->out.theta);
-    analyzer->out.cosine = cosf(analyzer->out.theta);
+    analyzer->out.sine   = Sin_Lut_Get(analyzer->out.theta);
+    analyzer->out.cosine = Sin_Lut_Get(analyzer->out.theta + 0.5f * MATH_PI);
 }
