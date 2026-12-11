@@ -39,13 +39,13 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  17 .debug_line   0002302d  00000000  00000000  00068330  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00127682  00000000  00000000  0008b35d  2**0
+ 18 .debug_str    0012767f  00000000  00000000  0008b35d  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  001b29df  2**0
+ 19 .comment      00000043  00000000  00000000  001b29dc  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00008084  00000000  00000000  001b2a24  2**2
+ 20 .debug_frame  00008084  00000000  00000000  001b2a20  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000004f  00000000  00000000  001baaa8  2**0
+ 21 .debug_line_str 0000004f  00000000  00000000  001baaa4  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -2991,16 +2991,16 @@ static void master_control_reset(void) {
 08001a98 <ADC_IT_cbks>:
  *        这里先做线性拟合，再喂给电压/电流分析器，最后进主控制器 ISR。
  */
-volatile bool out_flag        = false;
-volatile float vout_dc        = 0.0f;
-volatile float vout_ac_rms_mv = 0.0f;  // 输入 ADC mV 的交流 RMS（已扣直流偏置）
+volatile bool out_flag     = false;
+volatile float iout_dc     = 0.0f;
+volatile float iout_ac_rms = 0.0f;  // 输入 ADC mV 的交流 RMS（已扣直流偏置）
 void ADC_IT_cbks(void) {
  8001a98:	b580      	push	{r7, lr}
  8001a9a:	b082      	sub	sp, #8
  8001a9c:	af00      	add	r7, sp, #0
 
     // 传感器线性拟合：mV → V / A（系数按实际分压/霍尔重新标定）
-    out.voltage = adc_calibrated_mv[0] * 0.05096594998586f - 63.43562020510940f;
+    out.voltage = adc_calibrated_mv[0] * 0.050659946f - 63.05782475f;
  8001a9e:	4b3d      	ldr	r3, [pc, #244]	@ (8001b94 <ADC_IT_cbks+0xfc>)
  8001aa0:	edd3 7a00 	vldr	s15, [r3]
  8001aa4:	ed9f 7a3c 	vldr	s14, [pc, #240]	@ 8001b98 <ADC_IT_cbks+0x100>
@@ -3020,9 +3020,9 @@ void ADC_IT_cbks(void) {
  8001ad2:	edc3 7a01 	vstr	s15, [r3, #4]
 
     // 电压/电流的 RMS、频率、相位（电压外环用 vout）
-    Sin_Analyzer_Update(&vout_sin_analyzer, adc_calibrated_mv[0]);
+    Sin_Analyzer_Update(&iout_sin_analyzer, adc_calibrated_mv[1]);
  8001ad6:	4b2f      	ldr	r3, [pc, #188]	@ (8001b94 <ADC_IT_cbks+0xfc>)
- 8001ad8:	edd3 7a00 	vldr	s15, [r3]
+ 8001ad8:	edd3 7a01 	vldr	s15, [r3, #4]
  8001adc:	eeb0 0a67 	vmov.f32	s0, s15
  8001ae0:	4832      	ldr	r0, [pc, #200]	@ (8001bac <ADC_IT_cbks+0x114>)
  8001ae2:	f001 f8f7 	bl	8002cd4 <Sin_Analyzer_Update>
@@ -3035,16 +3035,16 @@ void ADC_IT_cbks(void) {
  8001af2:	2b00      	cmp	r3, #0
  8001af4:	d02c      	beq.n	8001b50 <ADC_IT_cbks+0xb8>
         // 输入是带直流偏置的 ADC 电压：rms_total 含直流，扣掉 dc_offset 才是交流 RMS
-        float total    = vout_sin_analyzer.out.rms_total;
+        float total = iout_sin_analyzer.out.rms_total;
  8001af6:	4b2d      	ldr	r3, [pc, #180]	@ (8001bac <ADC_IT_cbks+0x114>)
  8001af8:	6a1b      	ldr	r3, [r3, #32]
  8001afa:	607b      	str	r3, [r7, #4]
-        vout_dc        = vout_sin_analyzer.out.dc_offset;
+        iout_dc     = iout_sin_analyzer.out.dc_offset;
  8001afc:	4b2b      	ldr	r3, [pc, #172]	@ (8001bac <ADC_IT_cbks+0x114>)
  8001afe:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
  8001b00:	4a2c      	ldr	r2, [pc, #176]	@ (8001bb4 <ADC_IT_cbks+0x11c>)
  8001b02:	6013      	str	r3, [r2, #0]
-        float ac_sq    = total * total - vout_dc * vout_dc;
+        float ac_sq = total * total - iout_dc * iout_dc;
  8001b04:	edd7 7a01 	vldr	s15, [r7, #4]
  8001b08:	ee27 7aa7 	vmul.f32	s14, s15, s15
  8001b0c:	4b29      	ldr	r3, [pc, #164]	@ (8001bb4 <ADC_IT_cbks+0x11c>)
@@ -3054,7 +3054,7 @@ void ADC_IT_cbks(void) {
  8001b18:	ee66 7aa7 	vmul.f32	s15, s13, s15
  8001b1c:	ee77 7a67 	vsub.f32	s15, s14, s15
  8001b20:	edc7 7a00 	vstr	s15, [r7]
-        vout_ac_rms_mv = (ac_sq > 0.0f) ? sqrtf(ac_sq) : 0.0f;
+        iout_ac_rms = (ac_sq > 0.0f) ? sqrtf(ac_sq) : 0.0f;
  8001b24:	edd7 7a00 	vldr	s15, [r7]
  8001b28:	eef5 7ac0 	vcmpe.f32	s15, #0.0
  8001b2c:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
@@ -3066,7 +3066,7 @@ void ADC_IT_cbks(void) {
  8001b40:	eddf 7a1d 	vldr	s15, [pc, #116]	@ 8001bb8 <ADC_IT_cbks+0x120>
  8001b44:	4b1d      	ldr	r3, [pc, #116]	@ (8001bbc <ADC_IT_cbks+0x124>)
  8001b46:	edc3 7a00 	vstr	s15, [r3]
-        out_flag       = true;
+        out_flag    = true;
  8001b4a:	4b19      	ldr	r3, [pc, #100]	@ (8001bb0 <ADC_IT_cbks+0x118>)
  8001b4c:	2201      	movs	r2, #1
  8001b4e:	701a      	strb	r2, [r3, #0]
@@ -3114,12 +3114,12 @@ void ADC_IT_cbks(void) {
  8001b90:	bd80      	pop	{r7, pc}
  8001b92:	bf00      	nop
  8001b94:	20000dd8 	.word	0x20000dd8
- 8001b98:	3d50c1ac 	.word	0x3d50c1ac
- 8001b9c:	427dbe13 	.word	0x427dbe13
+ 8001b98:	3d4f80ce 	.word	0x3d4f80ce
+ 8001b9c:	427c3b36 	.word	0x427c3b36
  8001ba0:	20000414 	.word	0x20000414
  8001ba4:	3c209cc3 	.word	0x3c209cc3
  8001ba8:	41443eab 	.word	0x41443eab
- 8001bac:	20000420 	.word	0x20000420
+ 8001bac:	20000500 	.word	0x20000500
  8001bb0:	20000cbc 	.word	0x20000cbc
  8001bb4:	20000cc0 	.word	0x20000cc0
  8001bb8:	00000000 	.word	0x00000000
@@ -3401,8 +3401,8 @@ int main(void) {
  8001d94:	607b      	str	r3, [r7, #4]
                 // master_duty,
                 // master_u_rms_ref,  // 软启动给出的 U_ref
-                vout_dc,
-                vout_ac_rms_mv,  // ADC 电压的交流 RMS，单位 mV
+                iout_dc,
+                iout_ac_rms,  // ADC 电压的交流 RMS，单位 mV
             };
             out_flag = false;
  8001d96:	4b1c      	ldr	r3, [pc, #112]	@ (8001e08 <main+0x1bc>)
