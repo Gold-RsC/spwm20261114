@@ -94,7 +94,7 @@ void Sin_Analyzer_Update(Sin_Analyzer_t* analyzer, Float_t sample) {
                 analyzer->out.freq       = analyzer->_state.freq_avg;
                 analyzer->out.rms_total  = sqrtf(analyzer->_state.sq_sum / (Float_t)n);
                 analyzer->out.dc_offset  = analyzer->_state.dc_sum / (Float_t)n;
-                analyzer->out.data_ready = true;
+                analyzer->trigger.data_ready = true;
             }
         }
 
@@ -109,4 +109,13 @@ void Sin_Analyzer_Update(Sin_Analyzer_t* analyzer, Float_t sample) {
     analyzer->_state.sq_sum += sample * sample;
     analyzer->_state.dc_sum += sample;
     analyzer->_state.sample_count++;
+}
+
+bool Sin_Analyzer_Data_Ready(Sin_Analyzer_t* analyzer) {
+    if (analyzer->trigger.data_ready) {
+        analyzer->trigger.data_ready = false;
+        return true;
+    }
+
+    return false;
 }

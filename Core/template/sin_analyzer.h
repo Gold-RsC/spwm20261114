@@ -20,7 +20,6 @@ typedef struct {
         Float_t rms_total;  // 真有效值（含谐波与直流），单位：与输入同量纲
         Float_t dc_offset;  // 输入直流分量，单位：与输入同量纲
 
-        bool data_ready;  // 数据是否就绪（电平式，每个基波周期置位一次）
         bool locked;      // 输出是否可信（频率与幅值均在有效范围内）
     } out;
 
@@ -37,6 +36,10 @@ typedef struct {
         uint32_t cycle_count;   // 已完成的估计周期数（启动屏蔽用）
         bool freq_valid;        // 频率块平均是否已完成首次更新
     } _state;
+
+    struct {
+        bool data_ready;  // 有新结果，由 Sin_Analyzer_Data_Ready() 检查并清除
+    } trigger;
 } Sin_Analyzer_t;
 
 
@@ -72,10 +75,20 @@ void Sin_Analyzer_Reset(Sin_Analyzer_t* analyzer);
  * @param sample 采样值
  *
  * @note 需在 ADC 中断中按 measure_freq 的节奏调用。out.theta 每个采样点更新；
- *       out.data_ready 为电平式，每个基波周期（重构 α 的上升过零）置位一次，
- *       由消费者清零；out.locked 表示当前输出是否可信。
+ *       trigger.data_ready 为电平式，每个基波周期（重构 α 的上升过零）置位一次，
+ *       用 Sin_Analyzer_Data_Ready() 检查并清除；out.locked 表示当前输出是否可信。
  */
 void Sin_Analyzer_Update(Sin_Analyzer_t* analyzer, Float_t sample);
+
+/**
+ * @brief 检查并清除 data_ready
+ *
+ * @param analyzer 正弦分析器结构体指针
+ * @return true 有新结果（本次调用已清除标志）；false 没有新结果
+ *
+ * @note 推荐用它替代直接读写 trigger.data_ready。
+ */
+bool Sin_Analyzer_Data_Ready(Sin_Analyzer_t* analyzer);
 
 
 #endif

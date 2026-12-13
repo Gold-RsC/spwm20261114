@@ -35,6 +35,10 @@ typedef struct {
     } _state;
 
     struct {
+        bool data_ready;  // 有新结果，由 Power_Meter_Data_Ready() 检查并清除
+    } trigger;
+
+    struct {
         Float_t active_power;    // 有功功率，单位：W
         Float_t reactive_power;  // 无功功率，单位：var（感性为正）
         Float_t apparent_power;  // 视在功率，单位：VA
@@ -43,7 +47,6 @@ typedef struct {
         Float_t rms_current;     // 电流有效值，单位：A
         Float_t freq;            // 跟踪频率，单位：Hz
 
-        bool data_ready;  // 数据是否就绪（电平式，每个基波周期置位一次）
         bool locked;      // 输出是否可信（频率与幅值均在有效范围内）
     } out;
 } Power_Meter_t;
@@ -77,10 +80,21 @@ void Power_Meter_Reset(Power_Meter_t* meter);
  * @param voltage_sample 电压采样值，单位：V
  * @param current_sample 电流采样值，单位：A
  *
- * @note 需在 ADC 中断中按 sample_freq 的节奏调用。out.data_ready 为电平式，
- *       每个基波周期（电压重构 α 的上升过零）置位一次，由消费者清零。
+ * @note 需在 ADC 中断中按 sample_freq 的节奏调用。每个基波周期（电压重构 α
+ *       的上升过零）trigger.data_ready 置位一次，用 Power_Meter_Data_Ready()
+ *       检查并清除。
  */
 void Power_Meter_Update(Power_Meter_t* meter, Float_t voltage_sample, Float_t current_sample);
+
+/**
+ * @brief 检查并清除 data_ready
+ *
+ * @param meter 功率测量结构体指针
+ * @return true 有新结果（本次调用已清除标志）；false 没有新结果
+ *
+ * @note 推荐用它替代直接读写 trigger.data_ready。
+ */
+bool Power_Meter_Data_Ready(Power_Meter_t* meter);
 
 
 #endif

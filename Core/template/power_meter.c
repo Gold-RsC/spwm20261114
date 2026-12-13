@@ -94,7 +94,7 @@ void Power_Meter_Update(Power_Meter_t* meter, Float_t voltage_sample, Float_t cu
                 meter->out.rms_voltage    = v_rms;
                 meter->out.rms_current    = i_rms;
                 meter->out.freq           = meter->_state.freq_avg;
-                meter->out.data_ready     = true;
+                meter->trigger.data_ready = true;
             }
         }
 
@@ -111,4 +111,13 @@ void Power_Meter_Update(Power_Meter_t* meter, Float_t voltage_sample, Float_t cu
     meter->_state.v_sq_sum += v_alpha * v_alpha + v_beta * v_beta;
     meter->_state.i_sq_sum += i_alpha * i_alpha + i_beta * i_beta;
     meter->_state.sample_count++;
+}
+
+bool Power_Meter_Data_Ready(Power_Meter_t* meter) {
+    if (meter->trigger.data_ready) {
+        meter->trigger.data_ready = false;
+        return true;
+    }
+
+    return false;
 }
