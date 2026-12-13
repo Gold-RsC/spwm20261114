@@ -251,16 +251,14 @@ void ADC_IT_cbks(void) {
 
     // 传感器线性拟合：mV → V / A（系数按实际分压/霍尔重新标定）
     out.voltage = adc_calibrated_mv[0] * 0.050659946f - 63.05782475f;
-    out.current = adc_calibrated_mv[1] * 0.009803f - 12.2653f;
+    out.current = adc_calibrated_mv[1] * 0.010041281f - 12.55049007f;
 
     // 电压/电流的 RMS、频率、相位（电压外环用 vout）
-    Sin_Analyzer_Update(&iout_sin_analyzer, adc_calibrated_mv[1]);
+    Sin_Analyzer_Update(&iout_sin_analyzer, out.current);
     if (!out_flag) {
         // 输入是带直流偏置的 ADC 电压：rms_total 含直流，扣掉 dc_offset 才是交流 RMS
-        float total = iout_sin_analyzer.out.rms_total;
         iout_dc     = iout_sin_analyzer.out.dc_offset;
-        float ac_sq = total * total - iout_dc * iout_dc;
-        iout_ac_rms = (ac_sq > 0.0f) ? sqrtf(ac_sq) : 0.0f;
+        iout_ac_rms = iout_sin_analyzer.out.rms;
         out_flag    = true;
     }
     // Sin_Analyzer_Update(&iout_sin_analyzer, out.current);
